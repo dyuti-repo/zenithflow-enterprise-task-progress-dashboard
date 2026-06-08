@@ -1,6 +1,6 @@
 # Zenith Flow Dashboard
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/dyuti-repo/zenithflow-enterprise-task-progress-dashboard)
 
 A modern, production-ready React application template built for Cloudflare Workers. This template provides a complete full-stack foundation with React frontend, Hono API routes, Durable Objects for persistent state, and a beautiful shadcn/ui component system.
 
@@ -82,7 +82,7 @@ Deploy to Cloudflare Workers:
 bun deploy
 ```
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/dyuti-repo/zenithflow-enterprise-task-progress-dashboard)
 
 The deployment uses Wrangler with the configuration in `wrangler.jsonc`. Durable Object migrations and bindings are automatically handled.
 
