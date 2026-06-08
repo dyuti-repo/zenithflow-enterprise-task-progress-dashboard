@@ -77,7 +77,14 @@ function updateWranglerJsonc() {
 }
 
 function runSetupCommands() {
-    const commands = [];
+    const commands = [
+    "bun add @tanstack/react-table@^8.20.5",
+    "bun add lodash@^4.17.21",
+    "bun add jspdf@^2.5.2",
+    "bun add html2canvas@^1.4.1",
+    "bun add xlsx@^0.18.5",
+    "bun add csv-stringify@^6.5.2"
+];
     
     if (commands.length === 0) {
         console.log('⊘ No setup commands to run');
