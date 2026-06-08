@@ -38,10 +38,13 @@ export class GlobalDurableObject extends DurableObject {
         await this.initializeIfEmpty();
         return (await this.ctx.storage.get("alerts")) || [];
     }
-    async updateTaskStatus(taskId: string, status: any): Promise<Task[]> {
+    async updateTask(taskId: string, updates: Partial<Task>): Promise<Task[]> {
         const tasks = await this.getTasks();
-        const updated = tasks.map(t => t.id === taskId ? { ...t, status } : t);
+        const updated = tasks.map(t => t.id === taskId ? { ...t, ...updates } : t);
         await this.ctx.storage.put("tasks", updated);
         return updated;
+    }
+    async updateTaskStatus(taskId: string, status: any): Promise<Task[]> {
+        return this.updateTask(taskId, { status });
     }
 }

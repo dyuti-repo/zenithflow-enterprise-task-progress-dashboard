@@ -1,7 +1,7 @@
 import '@/lib/errorReporter';
 import { enableMapSet } from "immer";
 enableMapSet();
-import { StrictMode } from 'react'
+import { StrictMode, Suspense, lazy } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   createBrowserRouter,
@@ -13,6 +13,9 @@ import { RouteErrorBoundary } from '@/components/RouteErrorBoundary';
 import '@/index.css'
 import { HomePage } from '@/pages/HomePage'
 import { ComingSoonPage } from '@/pages/ComingSoonPage'
+// Lazy load feature pages
+const TasksPage = lazy(() => import('@/pages/TasksPage'));
+const ProjectsPage = lazy(() => import('@/pages/ProjectsPage'));
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -29,12 +32,20 @@ const router = createBrowserRouter([
   },
   {
     path: "/tasks",
-    element: <ComingSoonPage title="Task Management" />,
+    element: (
+      <Suspense fallback={null}>
+        <TasksPage />
+      </Suspense>
+    ),
     errorElement: <RouteErrorBoundary />,
   },
   {
     path: "/projects",
-    element: <ComingSoonPage title="Project Progress" />,
+    element: (
+      <Suspense fallback={null}>
+        <ProjectsPage />
+      </Suspense>
+    ),
     errorElement: <RouteErrorBoundary />,
   },
   {

@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { Env } from './core-utils';
-import type { ApiResponse } from '@shared/types';
+import type { ApiResponse, Task } from '@shared/types';
 export function userRoutes(app: Hono<{ Bindings: Env }>) {
     const getDO = (c: any) => c.env.GlobalDurableObject.get(c.env.GlobalDurableObject.idFromName("global"));
     app.get('/api/dashboard/summary', async (c) => {
@@ -18,6 +18,12 @@ export function userRoutes(app: Hono<{ Bindings: Env }>) {
     app.get('/api/tasks', async (c) => {
         const data = await getDO(c).getTasks();
         return c.json({ success: true, data } satisfies ApiResponse<any>);
+    });
+    app.patch('/api/tasks/:id', async (c) => {
+        const id = c.req.param('id');
+        const updates = await c.req.json() as Partial<Task>;
+        const data = await getDO(c).updateTask(id, updates);
+        return c.json({ success: true, data } satisfies ApiResponse<Task[]>);
     });
     app.get('/api/employees', async (c) => {
         const data = await getDO(c).getEmployees();
