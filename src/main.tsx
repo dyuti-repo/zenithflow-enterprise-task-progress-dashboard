@@ -12,17 +12,37 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { RouteErrorBoundary } from '@/components/RouteErrorBoundary';
 import '@/index.css'
 import { HomePage } from '@/pages/HomePage'
-
-const queryClient = new QueryClient();
-
+import { ComingSoonPage } from '@/pages/ComingSoonPage'
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 1000 * 60 * 5, // 5 minutes
+      retry: 1,
+    },
+  },
+});
 const router = createBrowserRouter([
   {
     path: "/",
     element: <HomePage />,
     errorElement: <RouteErrorBoundary />,
   },
+  {
+    path: "/tasks",
+    element: <ComingSoonPage title="Task Management" />,
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/projects",
+    element: <ComingSoonPage title="Project Progress" />,
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/teams",
+    element: <ComingSoonPage title="Team Performance" />,
+    errorElement: <RouteErrorBoundary />,
+  },
 ]);
-
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
@@ -32,4 +52,3 @@ createRoot(document.getElementById('root')!).render(
     </QueryClientProvider>
   </StrictMode>,
 )
-   
