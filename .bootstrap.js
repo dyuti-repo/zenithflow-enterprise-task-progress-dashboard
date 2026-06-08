@@ -78,7 +78,7 @@ function updateWranglerJsonc() {
 
 function runSetupCommands() {
     const commands = [
-    "bun add @tanstack/react-table@^8.20.5",
+    "bun add @tanstack/react-table@^8.20.5 lodash@^4.17.21 jspdf@^2.5.2 html2canvas@^1.4.1 xlsx@^0.18.5 csv-stringify@^6.5.2",
     "bun add lodash@^4.17.21",
     "bun add jspdf@^2.5.2",
     "bun add html2canvas@^1.4.1",
