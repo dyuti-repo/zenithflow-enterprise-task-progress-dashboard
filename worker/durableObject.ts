@@ -44,7 +44,29 @@ export class GlobalDurableObject extends DurableObject {
         await this.ctx.storage.put("tasks", updated);
         return updated;
     }
-    async updateTaskStatus(taskId: string, status: any): Promise<Task[]> {
-        return this.updateTask(taskId, { status });
+    async simulateActivity(): Promise<Task[]> {
+        const tasks = await this.getTasks();
+        const inProgressTasks = tasks.filter(t => t.status === 'In Progress');
+        const pendingTasks = tasks.filter(t => t.status === 'Pending');
+        const updated = tasks.map(t => {
+            // Randomly update 1-3 tasks
+            const shouldUpdate = Math.random() > 0.7;
+            if (!shouldUpdate) return t;
+            if (t.status === 'In Progress') {
+                const increment = Math.floor(Math.random() * 4) + 2; // 2-5%
+                const newProgress = Math.min(100, t.progress + increment);
+                return {
+                    ...t,
+                    progress: newProgress,
+                    status: newProgress === 100 ? 'Completed' : 'In Progress'
+                };
+            }
+            if (t.status === 'Pending' && Math.random() > 0.9) {
+                return { ...t, status: 'In Progress', progress: 5 };
+            }
+            return t;
+        });
+        await this.ctx.storage.put("tasks", updated);
+        return updated;
     }
 }

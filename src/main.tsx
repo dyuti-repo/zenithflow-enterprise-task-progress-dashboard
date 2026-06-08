@@ -10,12 +10,24 @@ import {
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { RouteErrorBoundary } from '@/components/RouteErrorBoundary';
+import { Skeleton } from '@/components/ui/skeleton';
 import '@/index.css'
 import { HomePage } from '@/pages/HomePage'
-import { ComingSoonPage } from '@/pages/ComingSoonPage'
 // Lazy load feature pages
 const TasksPage = lazy(() => import('@/pages/TasksPage'));
 const ProjectsPage = lazy(() => import('@/pages/ProjectsPage'));
+const PerformancePage = lazy(() => import('@/pages/PerformancePage'));
+const PageFallback = () => (
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+    <Skeleton className="h-12 w-64" />
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <Skeleton className="h-32 rounded-xl" />
+      <Skeleton className="h-32 rounded-xl" />
+      <Skeleton className="h-32 rounded-xl" />
+    </div>
+    <Skeleton className="h-[400px] rounded-2xl" />
+  </div>
+);
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -33,7 +45,7 @@ const router = createBrowserRouter([
   {
     path: "/tasks",
     element: (
-      <Suspense fallback={null}>
+      <Suspense fallback={<PageFallback />}>
         <TasksPage />
       </Suspense>
     ),
@@ -42,7 +54,7 @@ const router = createBrowserRouter([
   {
     path: "/projects",
     element: (
-      <Suspense fallback={null}>
+      <Suspense fallback={<PageFallback />}>
         <ProjectsPage />
       </Suspense>
     ),
@@ -50,7 +62,11 @@ const router = createBrowserRouter([
   },
   {
     path: "/teams",
-    element: <ComingSoonPage title="Team Performance" />,
+    element: (
+      <Suspense fallback={<PageFallback />}>
+        <PerformancePage />
+      </Suspense>
+    ),
     errorElement: <RouteErrorBoundary />,
   },
 ]);

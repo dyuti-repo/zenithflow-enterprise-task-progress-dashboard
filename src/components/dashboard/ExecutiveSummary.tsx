@@ -9,7 +9,9 @@ export function ExecutiveSummary() {
       const res = await fetch('/api/dashboard/summary');
       const json = await res.json();
       return json.data;
-    }
+    },
+    // We poll more frequently here to catch simulation updates from the backend
+    refetchInterval: 5000,
   });
   if (isLoading) {
     return (
